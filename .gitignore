@@ -1,0 +1,19 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build output
+bin/
+obj/
+
+# NuGet packages (restored automatically by Visual Studio)
+packages/
+
+# Local databases
+App_Data/*.mdf
+App_Data/*.ldf
+
+# Operating system
+Thumbs.db
+Desktop.ini
