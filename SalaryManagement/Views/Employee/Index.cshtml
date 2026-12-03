@@ -1,0 +1,54 @@
+﻿@model IEnumerable<SalaryManagement.Models.Employee>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+
+@using (Html.BeginForm())
+{
+    <p>
+        Employee last name: @Html.TextBox("EmployeeLastName")
+        Department: @Html.DropDownList("departmentId", (SelectList)ViewBag.DepartmentFilterList, "All")
+        <input type="submit" value="Search" />
+    </p>
+}
+
+<table class="table">
+    <tr>
+        <th>Last name</th>
+        <th>First name</th>
+        <th>Salary</th>
+        <th>Job title</th>
+        <th>Date of birth</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>@Html.DisplayName("Department")</th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.LastName)</td>
+            <td>@Html.DisplayFor(modelItem => item.FirstName)</td>
+            <td>@Html.DisplayFor(modelItem => item.Salary)</td>
+            <td>@Html.DisplayFor(modelItem => item.JobTitle)</td>
+            <td>@Html.DisplayFor(modelItem => item.DateOfBirth)</td>
+            <td>@Html.DisplayFor(modelItem => item.Email)</td>
+            <td>@Html.DisplayFor(modelItem => item.Phone)</td>
+            <td>@Html.DisplayFor(modelItem => item.Department.Description)</td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.Id }) |
+                @Html.ActionLink("Details", "Details", new { id = item.Id }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.Id }, null)
+            </td>
+        </tr>
+    }
+
+</table>
